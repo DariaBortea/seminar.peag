@@ -19,6 +19,7 @@ def generare_populatie_initiala(dimensiune, cost_max):
         fezabil = False #flag pe false pana gaseste individ fezabil
         while fezabil == False:
             x= numpy.random.randint(0, 2, n) #x e array si in array nu se pot adauga elemente dupa cr a fost creat
+            #la RUCSACUL CONTINUU AM FI AVUT x= numpy.random.uniform(0, 1, n)
             fezabil, fitness = functie_fitness(x, costuri, valori, cost_max)
         x= list(x) #ca sa putem aplica append de elemente
         x.append(fitness) # in aceesi structura, dupa gene,  adaugam fitnessul
