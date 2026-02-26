@@ -1,0 +1,34 @@
+import numpy
+#rucsasc discret
+#pas 1: individ + fitness + restrictii
+#calculam calitatea unui individ si daca este fezabil pt problema
+def functie_fitness(x, costuri, valori, cost_max):
+    fitness = numpy.dot(x, valori)
+    #numpy.dot este pt calculat sume
+    cost =numpy.dot(x, costuri)
+    return cost <=cost_max, fitness
+
+#functie pt crearea unei populatii initiale de indivizi
+#dim/dimensiune = nr de indivizi din populatie
+def generare_populatie_initiala(dimensiune, cost_max):
+    costuri = numpy.genfromtxt("cost")
+    valori = numpy.genfromtxt("valoare")
+    n=len(costuri) #determin nr de gene necesare
+    populatie = []
+    for i in range(dimensiune):
+        fezabil = False #flag pe false pana gaseste individ fezabil
+        while fezabil == False:
+            x= numpy.random.randint(0, 2, n) #x e array si in array nu se pot adauga elemente dupa cr a fost creat
+            fezabil, fitness = functie_fitness(x, costuri, valori, cost_max)
+        x= list(x) #ca sa putem aplica append de elemente
+        x.append(fitness) # in aceesi structura, dupa gene,  adaugam fitnessul
+        populatie.append(x) #introducem individul fezabil in populatie
+    #dupa ce am iesit din for a populat iintreaga populatie du indivizi si sacum ii dma return
+    return numpy.asarray(populatie)
+
+if __name__ == "__main__":
+    populatie = generare_populatie_initiala(20, 50)
+    print("populatia initiala: ")
+    print(populatie)
+    print("cel mai bun individ")
+    print(numpy.max(populatie[:,:-1]))   #: inseamna a ia toate randurile si :-1 doar ultima coloana
